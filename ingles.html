@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="InternetOnlineSuper is an independent educational website publishing information about the internet, connectivity, and digital technology for readers in the United States.">
+  <meta name="robots" content="index,follow">
+  <title>InternetOnlineSuper | Internet and Digital Technology Education</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --panel:#ffffff;
+      --line:#f3d6d8;
+      --red:#e85b65;
+      --red-dark:#c94350;
+      --red-soft:#fff1f2;
+      --red-pale:#fff8f8;
+      --text:#29252a;
+      --muted:#756b70;
+      --shadow:0 12px 34px rgba(176,55,67,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{
+      margin:0;background:var(--bg);color:var(--text);
+      font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    }
+    a{color:var(--red-dark);text-underline-offset:3px}
+    a:hover{color:#a92f3b}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{
+      position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);
+      border-bottom:1px solid var(--line);backdrop-filter:blur(14px);
+      box-shadow:0 3px 18px rgba(80,30,35,.035);
+    }
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:18px;flex-wrap:wrap;padding:16px 0;
+    }
+    .logo{
+      font-size:23px;font-weight:850;letter-spacing:-.8px;color:var(--red-dark);
+      text-decoration:none;white-space:nowrap;
+    }
+    .links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .links a{
+      text-decoration:none;font-size:13px;font-weight:650;color:#5c5055;
+      padding:8px 11px;border-radius:8px;transition:.2s;
+    }
+    .links a:hover{color:var(--red-dark);background:var(--red-soft)}
+    .hero{
+      position:relative;overflow:hidden;padding:94px 0 88px;
+      background:radial-gradient(ellipse at 90% 20%,#ffe1e3 0,rgba(255,225,227,.35) 23%,transparent 48%),
+                 linear-gradient(115deg,#fff 0%,#fffafa 58%,#fff0f1 100%);
+      border-bottom:1px solid var(--line);
+    }
+    .hero:after{
+      content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(232,91,101,.16);
+      border-radius:50%;right:-95px;bottom:-185px;box-shadow:0 0 0 35px rgba(232,91,101,.035),0 0 0 75px rgba(232,91,101,.025);
+      pointer-events:none;
+    }
+    .hero .wrap{position:relative;z-index:1}
+    .tag{
+      display:inline-block;font-size:11px;letter-spacing:1.8px;color:var(--red-dark);
+      text-transform:uppercase;font-weight:800;margin-bottom:10px;
+    }
+    .status{
+      display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:30px;
+      background:#fff;color:var(--red-dark);border:1px solid #f5c8cc;
+      font-size:11px;font-weight:750;margin:0 0 16px 10px;
+    }
+    .status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+    h1{
+      font-size:clamp(39px,6.5vw,68px);line-height:1.08;letter-spacing:-2.5px;
+      max-width:850px;color:#282126;margin:14px 0 20px;
+    }
+    h1 span{color:var(--red)}
+    h2{font-size:clamp(24px,3vw,31px);line-height:1.25;color:#30272c;letter-spacing:-.7px;margin:8px 0 16px}
+    h3{line-height:1.35;color:#382c31}
+    p{color:var(--muted);margin:0 0 14px}
+    .hero p{font-size:17px;max-width:720px;color:#6d6066}
+    .btn{
+      display:inline-block;background:var(--red);color:#fff;padding:12px 21px;
+      border:1px solid var(--red);border-radius:9px;text-decoration:none;
+      font-size:14px;font-weight:800;margin:12px 8px 0 0;
+      box-shadow:0 7px 17px rgba(201,67,80,.18);transition:.2s;
+    }
+    .btn:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff;transform:translateY(-2px)}
+    section{padding:52px 0;scroll-margin-top:88px}
+    section+section{border-top:1px solid #f8e9ea}
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px;
+    }
+    .card{
+      position:relative;background:#fff;border:1px solid var(--line);border-radius:15px;
+      padding:25px 23px;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+    }
+    .card:before{content:"";position:absolute;left:0;top:19px;bottom:19px;width:3px;border-radius:0 4px 4px 0;background:#f3a2a8}
+    .card:hover{transform:translateY(-4px);border-color:#edb5ba;box-shadow:0 16px 35px rgba(176,55,67,.12)}
+    .card h3{color:var(--red-dark);margin:0 0 10px;font-size:18px}
+    .card p{font-size:14px;margin:0}
+    .notice{
+      padding:17px 20px;border:1px solid #f4cdd0;border-left:4px solid var(--red);
+      background:var(--red-pale);border-radius:10px;margin-top:20px;
+    }
+    .notice strong{color:#9e3440}
+    .contact-card{
+      border:1px solid var(--line);border-radius:15px;padding:24px;background:#fff;
+      box-shadow:var(--shadow);max-width:680px;
+    }
+    .contact-card p:last-child{margin-bottom:0}
+    details{padding:17px 18px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+    details[open]{background:#fffafa;border-color:#efbfc3}
+    summary{color:var(--red-dark);font-weight:750;cursor:pointer}
+    details p{padding-top:12px;margin:0}
+    footer{border-top:1px solid var(--line);padding:38px 0;background:#fff7f7}
+    footer strong{font-size:20px;color:var(--red-dark)}
+    footer a{margin-right:14px;font-size:14px}
+    footer .small{margin-top:8px}
+    .small{font-size:13px}
+    @media(max-width:700px){
+      nav{align-items:flex-start;flex-direction:column;padding:13px 0}
+      .links{gap:4px}
+      .links a{padding:7px 8px;font-size:12px}
+      .hero{padding:64px 0 60px}
+      h1{letter-spacing:-1.7px}
+      .hero p{font-size:15px}
+      section{padding:38px 0}
+      .card{padding:22px 20px}
+    }
+    @media(max-width:390px){
+      .logo{font-size:21px}
+      .links{gap:2px}
+      .links a{font-size:11px;padding:6px}
+      .status{margin-left:0;margin-top:8px}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="logo" href="#inicio">InternetOnlineSuper</a>
+    <div class="links">
+      <a href="#nosotros">About</a>
+      <a href="#aprende">Learn</a>
+      <a href="#recursos">Resources</a>
+      <a href="#preguntas">FAQ</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="wrap">
+      <div class="tag">Independent educational website</div>
+      <span class="status">Informational and educational website</span>
+      <h1>Understand technology. <span>Connect with knowledge.</span></h1>
+      <p>
+        An informational and educational resource for learning about the internet,
+        connectivity, and digital tools through clear, practical explanations.
+      </p>
+      <a class="btn" href="#aprende">Explore topics ↗</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="nosotros">
+      <div class="tag">01 / Our mission</div>
+      <h2>Digital knowledge for everyone</h2>
+      <p>
+        InternetOnlineSuper is an independent website for readers in the United States.
+        It publishes educational explanations about the internet, connectivity,
+        and digital technology to support learning and understanding of
+        technology concepts.
+      </p>
+      <p class="notice">
+        <strong>Website scope:</strong> InternetOnlineSuper is an informational and
+        educational website only. It does not sell products, offer or provide
+        services, install internet connections, arrange contracts, accept
+        payments, process commercial requests, or operate as a telecommunications provider.
+      </p>
+      <p>
+        Content is reviewed and expanded over time. The purpose of this website
+        is to provide clear, useful educational reference material.
+      </p>
+    </section>
+
+    <section id="aprende">
+      <div class="tag">02 / Learn</div>
+      <h2>Technology and connectivity topics</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>◈ Fiber optics</h3>
+          <p>
+            General information about fiber optics, how it transmits data, and
+            the technical characteristics commonly used to describe it.
+          </p>
+        </article>
+        <article class="card">
+          <h3>↗ Internet speed</h3>
+          <p>
+            Educational explanations of Mbps, download speed, upload speed,
+            and latency in internet connections.
+          </p>
+        </article>
+        <article class="card">
+          <h3>◎ Wi-Fi and networks</h3>
+          <p>
+            Basic concepts about wireless networks, Wi-Fi signals, routers,
+            and connecting devices.
+          </p>
+        </article>
+        <article class="card">
+          <h3>⌘ Digital security</h3>
+          <p>
+            General guidance on protecting accounts, creating strong passwords,
+            and recognizing online risks.
+          </p>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top:20px">
+        <h3>How to understand an internet connection</h3>
+        <p>
+          Connection speed is commonly expressed in megabits per second (Mbps).
+          This unit is not the same as megabytes per second (MB/s): eight
+          megabits are approximately equal to one megabyte. As a result, a
+          download display showing MB/s may show a lower number than a
+          connection speed expressed in Mbps; the measurements are not
+          necessarily contradictory.
+        </p>
+        <p>
+          The experience also depends on latency, connection stability, network
+          congestion, the equipment being used, and the connection between
+          the device and the router.
+        </p>
+      </article>
+
+      <article class="card" style="margin-top:18px">
+        <h3>What can affect a Wi-Fi signal</h3>
+        <p>
+          Walls, furniture, distance from the router, other wireless devices,
+          and interference can affect signal quality. The 2.4 GHz and 5 GHz
+          bands have different characteristics: 2.4 GHz generally reaches
+          farther, while 5 GHz can offer greater capacity at shorter distances
+          with fewer obstacles.
+        </p>
+        <p>
+          To evaluate a home network, compare measurements taken near the router
+          and in the places where the connection is normally used, keeping
+          testing conditions similar.
+        </p>
+      </article>
+
+      <article class="card" style="margin-top:18px">
+        <h3>Digital security basics</h3>
+        <p>
+          A strong password should be difficult to guess and should not be reused
+          across different accounts. Two-factor authentication adds another
+          layer of verification. It is also important to check a website's
+          domain before entering login details and be cautious of messages
+          that create urgency or request access codes.
+        </p>
+        <p>
+          These habits can reduce common risks, although no method eliminates
+          every digital threat.
+        </p>
+      </article>
+    </section>
+
+    <section id="recursos">
+      <div class="tag">03 / Resources</div>
+      <h2>Educational material</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Connectivity concepts</h3>
+          <p>
+            Learn the difference between speed, stability, coverage,
+            and latency in a connection.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Understanding technology</h3>
+          <p>
+            Explore common terms and technical characteristics used in
+            internet and networking.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Good digital practices</h3>
+          <p>
+            General information about privacy, account protection, and
+            responsible use of digital tools.
+          </p>
+        </article>
+      </div>
+      <p class="notice">
+        All content is provided for informational and educational purposes only.
+        It is not personalized technical advice, a commercial recommendation,
+        or a guarantee regarding third-party products or services.
+      </p>
+    </section>
+
+    <section id="preguntas">
+      <div class="tag">04 / Frequently asked questions</div>
+      <h2>About this website</h2>
+
+      <details>
+        <summary>What is InternetOnlineSuper?</summary>
+        <p>
+          It is an independent website that publishes informational and educational
+          material about the internet, connectivity, and technology.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does this content represent an internet provider?</summary>
+        <p>
+          No. InternetOnlineSuper is an independent informational website and is
+          not affiliated with or representing internet providers, manufacturers,
+          companies, or third-party brands.
+        </p>
+      </details>
+
+      <details>
+        <summary>How often is the content updated?</summary>
+        <p>
+          Content is reviewed and may be expanded as new educational material is
+          prepared. Updates do not mean that services are being provided or
+          that a commercial relationship exists.
+        </p>
+      </details>
+    </section>
+
+    <section id="terminos">
+      <div class="tag">05 / Legal information</div>
+      <h2>Terms of use</h2>
+      <p>
+        InternetOnlineSuper is an independent informational and educational
+        website. The website is provided for reading general content about
+        the internet, connectivity, and technology. It does not sell products,
+        provide services, arrange contracts, accept payments, or act as a
+        commercial intermediary.
+      </p>
+      <p>
+        Content is provided for general informational purposes. Although efforts
+        are made to keep it clear and useful, the website does not guarantee
+        that all information is complete, error-free, or always up to date.
+        Readers should verify technical or regulatory information with
+        official sources when appropriate.
+      </p>
+      <p>
+        References to third-party technologies, standards, manufacturers, or
+        brands, where present, are for descriptive or educational purposes.
+        Their names and trademarks belong to their respective owners. This
+        website does not claim affiliation with, sponsorship by, or endorsement
+        from those entities.
+      </p>
+
+      <h2 id="privacidad">Privacy policy</h2>
+      <p>
+        This website is intended as an informational resource. This version does
+        not include a form for submitting personal information, does not ask
+        for financial details, passwords, or identity documents, and does not
+        provide a purchasing or contracting process.
+      </p>
+      <p>
+        This page does not include contact forms or require visitors to enter
+        personal information to read its content. It does not request passwords,
+        identity documents, or payment details.
+      </p>
+      <p>
+        To select a default language based on a visitor's country, the Spanish
+        landing page may query the third-party service ipapi.co. When this
+        request is made, the visitor's IP address may be received and processed
+        by that provider to estimate the country of connection. The website
+        uses the returned country code only to decide whether to display the
+        Spanish page or redirect to the English version. This lookup can be
+        bypassed by using the ?lang=en parameter on the Spanish page. The
+        provider's processing is also subject to its own terms and privacy policy:
+        <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener noreferrer">ipapi.co privacy policy</a>.
+      </p>
+      <p>
+        Privacy and data protection laws vary by location. Visitors in the United
+        States may consult applicable federal and state privacy resources for
+        information about their rights. This general statement is not legal
+        advice and does not represent that the website maintains a user database.
+        <a href="https://www.ftc.gov/business-guidance/privacy-security" target="_blank" rel="noopener noreferrer">FTC privacy and security guidance</a>.
+      </p>
+
+      <h2>Cookies and similar technologies</h2>
+      <p>
+        The website does not use its own analytics or advertising tools. However,
+        the country-based language lookup described above uses a third-party
+        provider and may involve processing the visitor's IP address. The web
+        hosting provider may also create technical logs needed to operate and
+        secure the website. If additional cookies or tracking tools are added,
+        this policy should be updated before they are used.
+      </p>
+
+      <h2>Website independence</h2>
+      <p>
+        InternetOnlineSuper is not an official website of Google, any internet
+        provider, manufacturer, or government agency. It does not represent
+        third parties or intend to suggest a commercial or institutional
+        relationship that has not been expressly established.
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>InternetOnlineSuper</strong>
+    <p>
+      An independent website publishing educational information about the
+      internet, connectivity, and technology.
+    </p>
+    <p class="small">
+      We do not sell products or offer or provide services.
+    </p>
+    <a href="#terminos">Terms of use</a>
+    <a href="#privacidad">Privacidad</a>
+    <p class="small">
+      © <span id="year"></span> InternetOnlineSuper. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Automatically update the footer year.
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
